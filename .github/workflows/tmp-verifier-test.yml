@@ -8,9 +8,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
-        with:
-          components: rustfmt, clippy
+      - name: Install rustfmt
+        run: rustup component add --toolchain 1.93.1 rustfmt clippy
       - name: fmt check changed file
         run: rustfmt --edition 2021 --check contracts/credential_verifier/src/test.rs
       - name: cargo test credential_verifier
