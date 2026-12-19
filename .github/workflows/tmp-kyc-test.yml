@@ -1,0 +1,26 @@
+name: tmp-kyc-test
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  kyc:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Noir
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/noir-lang/noirup/324a51fca2c410d2477400316efc5ce0d743a5b3/install | bash
+          export PATH="$HOME/.nargo/bin:$PATH"
+          noirup -v 1.0.0-beta.9
+          nargo --version
+      - name: nargo test kyc_proof
+        working-directory: circuits/kyc_proof
+        run: |
+          export PATH="$HOME/.nargo/bin:$PATH"
+          nargo test
+      - name: nargo fmt check
+        working-directory: circuits/kyc_proof
+        run: |
+          export PATH="$HOME/.nargo/bin:$PATH"
+          nargo fmt --check || true
