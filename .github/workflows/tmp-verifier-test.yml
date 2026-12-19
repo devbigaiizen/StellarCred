@@ -1,0 +1,18 @@
+name: tmp-verifier-test
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - name: fmt check changed file
+        run: rustfmt --edition 2021 --check contracts/credential_verifier/src/test.rs
+      - name: cargo test credential_verifier
+        working-directory: contracts
+        run: cargo test --locked -p credential_verifier expired_proof_rejected_after_validity_window -- --nocapture
